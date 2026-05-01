@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer-when-downgrade" />
     <meta
       name="description"
       content="Anpurna Tour & Travels — Premium taxi and tours from Dharamshala, Himachal Pradesh. Airport transfers, sightseeing, outstation & pilgrimage tours since 2007."
@@ -59,17 +60,51 @@
 
     <main id="main" class="page-content">
       <section class="home-hero" aria-label="Hero">
-        <div class="home-hero-bg" aria-hidden="true"></div>
+        <div class="home-hero-media" aria-hidden="true">
+          <img
+            class="home-hero-photo"
+            src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&amp;fit=crop&amp;w=1920&amp;q=85"
+            alt=""
+            width="1920"
+            height="1080"
+            fetchpriority="high"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+        </div>
         <div class="home-hero-overlay" aria-hidden="true"></div>
         <div class="home-hero-grain" aria-hidden="true"></div>
+        <div class="hero-clouds" aria-hidden="true">
+          <span class="hero-cloud hero-cloud--1"></span>
+          <span class="hero-cloud hero-cloud--2"></span>
+          <span class="hero-cloud hero-cloud--3"></span>
+          <span class="hero-cloud hero-cloud--4"></span>
+        </div>
         <div class="hero-orbs" aria-hidden="true">
           <div class="hero-orb"></div>
           <div class="hero-orb"></div>
           <div class="hero-orb"></div>
         </div>
+        <div class="hero-mountains" aria-hidden="true">
+          <svg class="hero-mountains-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="hm1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(8,8,14,0.92)" />
+                <stop offset="100%" stop-color="rgba(8,8,14,0.55)" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#hm1)" d="M0,140 L0,95 L160,45 L280,78 L420,28 L560,72 L720,18 L880,65 L1040,35 L1180,82 L1320,48 L1440,88 L1440,140 Z" />
+            <path fill="rgba(5,5,12,0.88)" d="M0,140 L0,108 L200,58 L360,95 L520,42 L680,90 L840,38 L1000,78 L1160,48 L1320,95 L1440,72 L1440,140 Z" />
+          </svg>
+        </div>
         <div class="home-hero-inner">
           <h1>Explore Himachal</h1>
           <p class="tagline">Premium Taxi & Tour Service from Dharamshala</p>
+          <p class="hero-trust-row">
+            <span class="hero-badge">HP Tourism Registered</span>
+            <span class="hero-badge">Est. 2007</span>
+            <span class="hero-badge">24×7 On Call</span>
+          </p>
           <div class="hero-cta">
             <a
               class="btn btn-primary"
@@ -104,6 +139,7 @@
                 </svg>
               </div>
               <h3>Airport Transfer</h3>
+              <a class="service-card__book" href="https://wa.me/918988755377?text=Hi%2C%20I%20need%20an%20airport%20pickup%2Fdrop%20at%20Kangra%20airport." target="_blank" rel="noopener noreferrer">Book →</a>
             </article>
             <article class="glass-card service-card" data-tilt>
               <div class="icon-wrap" aria-hidden="true">
@@ -112,6 +148,7 @@
                 </svg>
               </div>
               <h3>Local Sightseeing</h3>
+              <a class="service-card__book" href="https://wa.me/918988755377?text=Hi%2C%20I%20want%20to%20book%20local%20sightseeing%20around%20Dharamshala%20%2F%20Mcleodganj." target="_blank" rel="noopener noreferrer">Book →</a>
             </article>
             <article class="glass-card service-card" data-tilt>
               <div class="icon-wrap" aria-hidden="true">
@@ -121,6 +158,7 @@
                 </svg>
               </div>
               <h3>Outstation Tours</h3>
+              <a class="service-card__book" href="https://wa.me/918988755377?text=Hi%2C%20I%20want%20an%20outstation%20taxi%20quote%20%28Manali%20%2F%20Shimla%20%2F%20other%29." target="_blank" rel="noopener noreferrer">Book →</a>
             </article>
             <article class="glass-card service-card" data-tilt>
               <div class="icon-wrap" aria-hidden="true">
@@ -129,6 +167,7 @@
                 </svg>
               </div>
               <h3>Devi Darshan</h3>
+              <a class="service-card__book" href="https://wa.me/918988755377?text=Hi%2C%20I%20want%20to%20book%20Devi%20Darshan%20travel%20by%20taxi." target="_blank" rel="noopener noreferrer">Book →</a>
             </article>
             <article class="glass-card service-card" data-tilt>
               <div class="icon-wrap" aria-hidden="true">
@@ -137,6 +176,7 @@
                 </svg>
               </div>
               <h3>Wedding Cars</h3>
+              <a class="service-card__book" href="https://wa.me/918988755377?text=Hi%2C%20I%20need%20wedding%20%2F%20event%20car%20booking." target="_blank" rel="noopener noreferrer">Book →</a>
             </article>
             <article class="glass-card service-card" data-tilt>
               <div class="icon-wrap" aria-hidden="true">
@@ -146,6 +186,7 @@
                 </svg>
               </div>
               <h3>Tempo Traveller</h3>
+              <a class="service-card__book" href="https://wa.me/918988755377?text=Hi%2C%20I%20want%20to%20book%20a%20Tempo%20Traveller." target="_blank" rel="noopener noreferrer">Book →</a>
             </article>
           </div>
         </div>
@@ -161,11 +202,12 @@
           <div class="grid-3">
             <article class="glass-card feature-card fade-up" data-tilt>
               <img
-                src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=800"
+                src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&amp;fit=crop&amp;w=800&amp;q=82"
                 alt="Mcleodganj monastery and mountains"
                 loading="lazy"
                 width="800"
                 height="533"
+                referrerpolicy="no-referrer"
               />
               <div class="feature-card-overlay">
                 <h3>Mcleodganj Tour</h3>
@@ -175,11 +217,12 @@
             </article>
             <article class="glass-card feature-card fade-up" data-tilt>
               <img
-                src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800"
+                src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&amp;fit=crop&amp;w=800&amp;q=82"
                 alt="Manali valley landscape"
                 loading="lazy"
                 width="800"
                 height="533"
+                referrerpolicy="no-referrer"
               />
               <div class="feature-card-overlay">
                 <h3>Manali Tour</h3>
@@ -189,11 +232,12 @@
             </article>
             <article class="glass-card feature-card fade-up" data-tilt>
               <img
-                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800"
+                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&amp;fit=crop&amp;w=800&amp;q=82"
                 alt="Dalhousie hills"
                 loading="lazy"
                 width="800"
                 height="533"
+                referrerpolicy="no-referrer"
               />
               <div class="feature-card-overlay">
                 <h3>Dalhousie Tour</h3>
@@ -274,16 +318,32 @@
 
       <section class="section">
         <div class="container fade-up">
-          <div class="cta-banner cta-glow">
-            <h2>Ready to Explore Himachal?</h2>
-            <p>Chat with us on WhatsApp for instant quotes and tailored itineraries.</p>
-            <a
-              class="btn btn-primary"
-              href="https://wa.me/918988755377?text=Hi%20I%20want%20to%20book%20a%20taxi"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Book via WhatsApp</a
-            >
+          <div class="cta-banner cta-glow cta-banner--visual">
+            <img
+              class="cta-banner__photo"
+              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"
+              alt=""
+              width="1600"
+              height="900"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            <div class="cta-banner__veil" aria-hidden="true"></div>
+            <div class="cta-banner__content">
+              <h2>Ready to Explore Himachal?</h2>
+              <p>Instant WhatsApp quotes · Airport pickups · Multi-day tours · Pilgrimage routes</p>
+              <div class="cta-banner__actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://wa.me/918988755377?text=Hi%20I%20want%20to%20book%20a%20taxi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Book via WhatsApp</a
+                >
+                <a class="btn btn-outline cta-banner__secondary" href="tel:+918988755377">Call Now</a>
+                <a class="btn btn-outline cta-banner__secondary" href="contact.html">Contact Form</a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
