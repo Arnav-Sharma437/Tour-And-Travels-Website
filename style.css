@@ -594,6 +594,20 @@ p {
   font-size: 1.05rem;
 }
 
+.page-hero-kicker {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.page-hero-sub {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
 /* ---------- Home hero ---------- */
 .home-hero {
   min-height: 100vh;
