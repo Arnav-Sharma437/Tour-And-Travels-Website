@@ -1,5 +1,5 @@
 /* ============================================
-   Anpurna Tour & Travels — Global Styles
+   Satya Travels — Global Styles
    ============================================ */
 
 :root {
@@ -1186,11 +1186,30 @@ p {
   margin-top: 0.35rem;
 }
 
+/* ---------- Benefits (home) ---------- */
+.benefit-card__title {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.benefit-card__text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
 /* ---------- Testimonials ---------- */
 .testimonials-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
+}
+
+@media (max-width: 1200px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 992px) {
