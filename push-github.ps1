@@ -1,13 +1,13 @@
 # Push this project to GitHub (run in PowerShell from this folder)
 #
-# BEFORE first run (one time, ~2 min):
-# 1) Open https://github.com/new
-# 2) Repository name: e.g. anpurna-tour-travels
-# 3) Public, do NOT add README / .gitignore / license
-# 4) Create repository
+# --- Easiest (GitHub CLI; login opens browser once) ---
+#   winget install GitHub.cli
+#   gh auth login
+#   gh repo create anpurna-tour-travels --public --source=. --remote=origin --push
 #
-# Then run (replace with your username and repo name):
-#   .\push-github.ps1 -GitHubUser "yourusername" -RepoName "anpurna-tour-travels"
+# --- Manual repo first ---
+# 1) https://github.com/new  → name e.g. anpurna-tour-travels, Public, NO README
+# 2) .\push-github.ps1 -GitHubUser "yourusername" -RepoName "anpurna-tour-travels"
 
 param(
   [Parameter(Mandatory = $true, HelpMessage = "Your GitHub username")]
