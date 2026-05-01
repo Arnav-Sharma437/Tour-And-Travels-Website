@@ -1,0 +1,354 @@
+(function () {
+  "use strict";
+
+  var THEME_KEY = "anpurna-theme";
+  var WA_BASE = "https://wa.me/918988755377?text=";
+  var WA_DEFAULT = "Hi%20I%20want%20to%20book%20a%20taxi";
+
+  function getStoredTheme() {
+    try {
+      return localStorage.getItem(THEME_KEY);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setStoredTheme(theme) {
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (e) {}
+  }
+
+  function getPreferredTheme() {
+    var stored = getStoredTheme();
+    if (stored === "dark" || stored === "light") return stored;
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches)
+      return "light";
+    return "dark";
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    setStoredTheme(theme);
+  }
+
+  function initTheme() {
+    applyTheme(getPreferredTheme());
+    var btn = document.querySelector(".theme-toggle");
+    if (!btn) return;
+    btn.setAttribute("aria-label", "Toggle dark and light theme");
+    btn.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+  }
+
+  function initNavScroll() {
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+    var threshold = 50;
+    function onScroll() {
+      if (window.scrollY > threshold) header.classList.add("is-scrolled");
+      else header.classList.remove("is-scrolled");
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  function initMobileMenu() {
+    var toggle = document.querySelector(".nav-toggle");
+    var nav = document.querySelector(".main-nav");
+    if (!toggle || !nav) return;
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      toggle.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.querySelectorAll(".nav-link").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.innerWidth < 768) {
+          nav.classList.remove("is-open");
+          toggle.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+  }
+
+  function initScrollAnimations() {
+    var els = document.querySelectorAll(
+      ".fade-up, .fade-left, .fade-right, .scale-in, .stagger-children"
+    );
+    if (!els.length) return;
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-inview");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -5% 0px" }
+    );
+    els.forEach(function (el) {
+      io.observe(el);
+    });
+  }
+
+  function initTiltCards() {
+    var cards = document.querySelectorAll("[data-tilt]");
+    var maxTilt = 8;
+    cards.forEach(function (card) {
+      card.addEventListener(
+        "mousemove",
+        function (e) {
+          var rect = card.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          var rotY = x * maxTilt * 2;
+          var rotX = -y * maxTilt * 2;
+          card.style.transform =
+            "perspective(1000px) rotateX(" + rotX + "deg) rotateY(" + rotY + "deg) scale3d(1.01,1.01,1.01)";
+        },
+        { passive: true }
+      );
+      card.addEventListener(
+        "mouseleave",
+        function () {
+          card.style.transform = "";
+        },
+        { passive: true }
+      );
+    });
+  }
+
+  function initHeroParallax() {
+    var hero = document.querySelector(".home-hero");
+    var bg = document.querySelector(".home-hero-bg");
+    if (!hero || !bg) return;
+    var range = 20;
+    hero.addEventListener(
+      "mousemove",
+      function (e) {
+        var rect = hero.getBoundingClientRect();
+        var px = (e.clientX - rect.left) / rect.width - 0.5;
+        var py = (e.clientY - rect.top) / rect.height - 0.5;
+        var mx = -px * range * 2;
+        var my = -py * range * 2;
+        bg.style.transform = "translate3d(" + mx + "px, " + my + "px, 0) scale(1.05)";
+      },
+      { passive: true }
+    );
+    hero.addEventListener(
+      "mouseleave",
+      function () {
+        bg.style.transform = "";
+      },
+      { passive: true }
+    );
+  }
+
+  function animateCount(el, target, suffix) {
+    var duration = 1200;
+    var start = performance.now();
+    var from = 0;
+    var suf = suffix || "";
+    function frame(now) {
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      var val = Math.round(from + (target - from) * eased);
+      el.textContent = val + suf;
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function initCounters() {
+    var section = document.querySelector("[data-stats]");
+    if (!section) return;
+    var done = false;
+    var numbers = section.querySelectorAll(".stat-number[data-target]");
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting || done) return;
+          done = true;
+          numbers.forEach(function (el) {
+            var target = parseInt(el.getAttribute("data-target"), 10);
+            var suffix = el.getAttribute("data-suffix");
+            if (suffix === null) suffix = "+";
+            animateCount(el, target, suffix);
+          });
+          section.querySelectorAll(".stat-card").forEach(function (card, i) {
+            setTimeout(function () {
+              card.classList.add("is-visible");
+            }, i * 100);
+          });
+          io.unobserve(section);
+        });
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(section);
+  }
+
+  function initTourFilters() {
+    var tabs = document.querySelectorAll("[data-filter-tab]");
+    var cards = document.querySelectorAll("[data-tour-tags]");
+    if (!tabs.length || !cards.length) return;
+
+    function applyFilter(filter) {
+      cards.forEach(function (card) {
+        var tags = (card.getAttribute("data-tour-tags") || "").toLowerCase().split(/\s+/);
+        var show = filter === "all" || tags.indexOf(filter) !== -1;
+        card.classList.toggle("is-hidden", !show);
+      });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var f = tab.getAttribute("data-filter-tab") || "all";
+        tabs.forEach(function (t) {
+          t.classList.toggle("is-active", t === tab);
+        });
+        applyFilter(f);
+      });
+    });
+  }
+
+  function initGalleryLightbox() {
+    var items = document.querySelectorAll(".gallery-item");
+    if (!items.length) return;
+
+    var lb = document.createElement("div");
+    lb.className = "lightbox";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.innerHTML =
+      '<button type="button" class="lightbox-close" aria-label="Close">&times;</button>' +
+      '<button type="button" class="lightbox-prev" aria-label="Previous">&#10094;</button>' +
+      '<button type="button" class="lightbox-next" aria-label="Next">&#10095;</button>' +
+      '<div class="lightbox-inner">' +
+      '<img src="" alt="" />' +
+      '<p class="lightbox-caption"></p>' +
+      "</div>";
+    document.body.appendChild(lb);
+
+    var imgs = [];
+    items.forEach(function (item, i) {
+      var img = item.querySelector("img");
+      var cap = item.querySelector(".gallery-caption-text") || item.querySelector(".gallery-item-overlay span");
+      if (!img) return;
+      imgs.push({
+        src: img.getAttribute("src"),
+        alt: img.getAttribute("alt") || "",
+        caption: cap ? cap.textContent.trim() : "",
+      });
+      item.addEventListener("click", function () {
+        openAt(i);
+      });
+    });
+
+    var imgEl = lb.querySelector(".lightbox-inner img");
+    var capEl = lb.querySelector(".lightbox-caption");
+    var idx = 0;
+
+    function openAt(i) {
+      idx = i;
+      updateImg();
+      lb.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLb() {
+      lb.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    function updateImg() {
+      var cur = imgs[idx];
+      if (!cur) return;
+      imgEl.src = cur.src;
+      imgEl.alt = cur.alt;
+      capEl.textContent = cur.caption;
+    }
+
+    lb.querySelector(".lightbox-close").addEventListener("click", closeLb);
+    lb.querySelector(".lightbox-prev").addEventListener("click", function (e) {
+      e.stopPropagation();
+      idx = (idx - 1 + imgs.length) % imgs.length;
+      updateImg();
+    });
+    lb.querySelector(".lightbox-next").addEventListener("click", function (e) {
+      e.stopPropagation();
+      idx = (idx + 1) % imgs.length;
+      updateImg();
+    });
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb) closeLb();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!lb.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLb();
+      if (e.key === "ArrowLeft") {
+        idx = (idx - 1 + imgs.length) % imgs.length;
+        updateImg();
+      }
+      if (e.key === "ArrowRight") {
+        idx = (idx + 1) % imgs.length;
+        updateImg();
+      }
+    });
+  }
+
+  function initContactForm() {
+    var form = document.querySelector(".contact-form-el");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var fd = new FormData(form);
+      var name = (fd.get("name") || "").toString().trim();
+      var msg =
+        "Hi, I want to book a taxi.%0A%0A" +
+        "Name: " +
+        encodeURIComponent(name) +
+        "%0AEmail: " +
+        encodeURIComponent((fd.get("email") || "").toString()) +
+        "%0APhone: " +
+        encodeURIComponent((fd.get("phone") || "").toString()) +
+        "%0ADate: " +
+        encodeURIComponent((fd.get("date") || "").toString()) +
+        "%0AFrom: " +
+        encodeURIComponent((fd.get("from") || "").toString()) +
+        "%0ATo: " +
+        encodeURIComponent((fd.get("to") || "").toString()) +
+        "%0AVehicle: " +
+        encodeURIComponent((fd.get("vehicle") || "").toString()) +
+        "%0AMessage: " +
+        encodeURIComponent((fd.get("message") || "").toString());
+      window.open(WA_BASE + msg, "_blank");
+    });
+  }
+
+  function initPageLoad() {
+    requestAnimationFrame(function () {
+      document.body.classList.add("page-loaded");
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initTheme();
+    initNavScroll();
+    initMobileMenu();
+    initScrollAnimations();
+    initTiltCards();
+    initHeroParallax();
+    initCounters();
+    initTourFilters();
+    initGalleryLightbox();
+    initContactForm();
+    initPageLoad();
+  });
+})();
