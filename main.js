@@ -125,9 +125,9 @@
 
   function initHeroParallax() {
     var hero = document.querySelector(".home-hero");
-    var photo = document.querySelector(".home-hero-photo");
-    if (!hero || !photo) return;
-    var range = 18;
+    var media = document.querySelector(".home-hero-media");
+    if (!hero || !media) return;
+    var range = 14;
     hero.addEventListener(
       "mousemove",
       function (e) {
@@ -136,15 +136,14 @@
         var py = (e.clientY - rect.top) / rect.height - 0.5;
         var mx = -px * range * 2;
         var my = -py * range * 2;
-        photo.style.transform =
-          "translate3d(" + mx + "px, " + my + "px, 0) scale(1.08)";
+        media.style.transform = "translate3d(" + mx + "px, " + my + "px, 0)";
       },
       { passive: true }
     );
     hero.addEventListener(
       "mouseleave",
       function () {
-        photo.style.transform = "";
+        media.style.transform = "";
       },
       { passive: true }
     );
@@ -175,6 +174,7 @@
       '<a class="floating-dock__call" href="tel:+918988755377" title="Call now" aria-label="Call Anpurna Tour and Travels">' +
       '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>';
     document.body.appendChild(dock);
+    document.body.classList.add("has-floating-dock");
   }
 
   function animateCount(el, target, suffix) {
